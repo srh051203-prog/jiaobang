@@ -1,0 +1,27 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "jiaobang",
+  "displayName": "交棒",
+  "version": "0.1.0",
+  "description": "Antigravity 跨会话交接插件：按真实上下文用量分档提醒保存 checkpoint、评估交接，并附带 jiaobang-handoff 技能（与 Claude Code / Codex 交接文件互通）。",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "保存进度",
+    "交接",
+    "读取 .handoff/latest.md 继续"
+  ],
+  "author": {
+    "name": "srh051203-prog",
+    "url": "https://github.com/srh051203-prog"
+  },
+  "homepage": "https://github.com/srh051203-prog/jiaobang",
+  "repository": "https://github.com/srh051203-prog/jiaobang",
+  "license": "MIT",
+  "keywords": [
+    "handoff",
+    "context",
+    "compaction",
+    "checkpoint",
+    "jiaobang"
+  ]
+}

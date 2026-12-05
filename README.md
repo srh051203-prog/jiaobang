@@ -16,7 +16,7 @@
 
 插件只负责提醒，不会自己写交接、开会话，也不会拦截任何操作；出错就直接放行。
 
-> **用 Codex？** 看 [codex/README.md](codex/README.md)：同一套规则、同一种交接文件，在 Claude Code 写的交接到 Codex 里也能接着做。
+> **用 Codex 或 Antigravity？** 看 [codex/README.md](codex/README.md) 或 [antigravity/README.md](antigravity/README.md)：同一套规则、同一种 `.handoff/` 交接文件，在 Claude Code、Codex、Antigravity 里写的交接可以互相读取、接着做。
 
 ## 安装
 
@@ -60,6 +60,28 @@ py jiaobang\codex\install.py
 
 重新打开 Codex 后生效（问是否信任新的 hooks 时选信任）。安装脚本做了什么、怎么更新和卸载，看 [codex/README.md](codex/README.md)。
 
+### Antigravity
+
+需要 Python 3.9 或更新（已在 macOS 上的 Antigravity App 和 Antigravity CLI 1.5.25 实测通过；Windows 的 `cmd /c` 命令与安装脚本已通过单测验证，还没在真的 Windows 电脑上跑过完整流程）。
+
+macOS / Linux，在终端里：
+
+```bash
+git clone https://github.com/srh051203-prog/jiaobang.git
+python3 jiaobang/antigravity/install.py
+```
+
+（macOS / Linux 也可以直接运行 `agy plugin install ./jiaobang/antigravity`。）
+
+Windows，在 PowerShell 或「命令提示符」里（提示找不到 `py` 就换成 `python`）：
+
+```powershell
+git clone https://github.com/srh051203-prog/jiaobang.git
+py jiaobang\antigravity\install.py
+```
+
+Antigravity 会自动发现并热加载插件，无需重启。安装脚本做了什么、怎么自定义压缩线和卸载，看 [antigravity/README.md](antigravity/README.md)。
+
 ## 用法
 
 - **自动**：什么都不用做，到档位会提醒。
@@ -92,8 +114,8 @@ py jiaobang\codex\install.py
 
 ## 限制
 
-- 这个插件只能装在 Claude Code 里；Codex 用 [codex/](codex/) 里的版本。DeepSeek Harness 等其他工具暂不支持。
-- **自动开新会话只在 Claude 桌面 App 里可用**；终端里会给出一段可复制的恢复开场白。
+- 根目录插件只能装在 Claude Code 里；Codex 用 [codex/](codex/)，Antigravity 用 [antigravity/](antigravity/)。DeepSeek Harness 等其他工具暂不支持。
+- **自动开新会话**：Claude 桌面 App 可直接开新会话，Antigravity 会尝试通过本地 `ConversationService` 开新会话（沙箱拦截或终端环境不支持时，都会照常给出一段可复制的恢复开场白）。
 - 公司统一管理 Claude Code 的电脑上，压缩相关的 hook（压缩计数、摘要保留清单）不会运行，档位提醒照常。
 
 ## 开发
@@ -105,7 +127,7 @@ claude plugin test .
 
 ## English
 
-**jiaobang** ("passing the baton") is a Claude Code plugin, `handoff-guard`, with a `handoff` skill. It reads Claude Code's real context usage and auto-compaction line, reminds the model at 70% / 80% / 90% of that line to save a checkpoint or weigh a handoff, also checks after the model's own tool calls, keeps what a handoff needs through compaction, and remembers per session which reminders it already gave. Saying "交接" (handoff) saves a handoff under `.handoff/` and, in the Claude desktop app, opens a new session to continue. The reminders and the skill are written in Chinese. Requires Claude Code 2.1.303 or later. A Codex version with the same rules and handoff files lives in [codex/](codex/).
+**jiaobang** ("passing the baton") is a Claude Code plugin, `handoff-guard`, with a `handoff` skill. It reads Claude Code's real context usage and auto-compaction line, reminds the model at 70% / 80% / 90% of that line to save a checkpoint or weigh a handoff, also checks after the model's own tool calls, keeps what a handoff needs through compaction, and remembers per session which reminders it already gave. Saying "交接" (handoff) saves a handoff under `.handoff/` and, in the Claude desktop app, opens a new session to continue. The reminders and the skill are written in Chinese. Requires Claude Code 2.1.303 or later. Codex and Antigravity versions with the same rules and `.handoff/` files live in [codex/](codex/) and [antigravity/](antigravity/) (macOS, Linux, and Windows).
 
 ## 许可证
 

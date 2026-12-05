@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="16" y1="16" x2="112" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="baton" x1="30" y1="98" x2="98" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="50%" stop-color="#FB923C"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <!-- 10% transparent margin around the rounded square badge -->
+  <rect x="12" y="12" width="104" height="104" rx="24" fill="url(#bg)" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="2"/>
+  <!-- Two relay arc tracks -->
+  <path d="M32 54 A34 34 0 0 1 74 30" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" stroke-opacity="0.65"/>
+  <path d="M96 74 A34 34 0 0 1 54 98" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" stroke-opacity="0.65"/>
+  <!-- Relay baton -->
+  <g transform="rotate(-45 64 64)">
+    <rect x="26" y="54" width="76" height="20" rx="10" fill="url(#baton)"/>
+    <rect x="57" y="54" width="14" height="20" fill="#F8FAFC" fill-opacity="0.9"/>
+  </g>
+  <!-- Spark dots -->
+  <circle cx="88" cy="36" r="4" fill="#38BDF8"/>
+  <circle cx="40" cy="92" r="4" fill="#F59E0B"/>
+</svg>

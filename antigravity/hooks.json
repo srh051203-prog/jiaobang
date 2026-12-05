@@ -1,0 +1,23 @@
+{
+  "handoff-guard": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python3 -X utf8 ./scripts/handoff_guard.py",
+        "timeout": 5
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "write_file|edit_file|run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -X utf8 ./scripts/handoff_guard.py",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
